@@ -1,49 +1,53 @@
-# BeatSpot (guest-only build)
+# BeatSpot v2.2
 
-No login, no backend. Everything a visitor does (likes, playlists, chat, bulletin posts,
-profile edits) is saved in **their own browser** (localStorage).
+Guest-only music site: generated lofi + your own MP3s, community chat/board, offline mode.
 
-## Files
-| File | What it does |
-|---|---|
-| `index.html` | The page shell |
-| `style.css` | All styling |
-| `tracks.js` | **The song list – the only file you edit to add music** |
-| `app.js` | All the logic (player, pages, features) |
-| `assets/music/` | Put your MP3s here |
-| `assets/covers/` | Optional cover images |
+## Tech used
+**No frameworks, no libraries, no build step.** Plain JavaScript split into ES modules.
+Browser features used: Web Audio API, `<audio>`, Media Session, localStorage, IndexedDB,
+Service Worker + Cache API, `<dialog>`, `fetch()`.
+Optional outside service: Supabase (hosted database) for shared chat. Fonts: Google Fonts.
 
-## Adding local royalty-free music
-1. Download tracks (see sources below) and put the `.mp3` files in `assets/music/`.
-   **Use simple file names with no spaces**, e.g. `rainy-day.mp3`.
-2. Open `tracks.js` and add an entry to the `TR` list:
-   ```js
-   {
-     t: 'Rainy Day',
-     a: 'Artist Name',
-     genre: 'Lofi Chill',
-     g: ['#7c3aed', '#0ea5e9'],            // gradient shown when there is no cover
-     src: 'assets/music/rainy-day.mp3',
-     img: 'assets/covers/rainy-day.jpg',   // optional
-     credit: '“Rainy Day” by Artist Name – Pixabay License'
-   },
-   ```
-3. Save and refresh. Artists, chart, library, history and profile stats update automatically.
-   Delete the generated demo entries (the ones with `bpm`) when you no longer want them.
+## Running it  (important change in v2.2)
+ES modules do **not** work when you double-click `index.html`. Use **Live Server** in VS Code
+(right-click `index.html` → Open with Live Server) or deploy to GitHub Pages / Netlify.
 
-### Where to get royalty-free lofi
-- **Pixabay Music** – free, no attribution required (check each track's license)
-- **Free Music Archive** – filter by Creative Commons license
-- **Chosic** / **Uppbeat** – many lofi tracks, some require credit
-- Always keep a note of each track's license. For CC-BY tracks you MUST credit the artist:
-  put it in the `credit:` field and it appears under **Music credits** (bottom of every page).
+## Where things are
+```
+index.html          page shell
+style.css           all styling
+tracks.js           THE SONG LIST - edit this to add music
+config.js           APP_VERSION + backend keys
+sw.js               offline + version lock (list every js file in CORE when you add one)
+supabase.sql        database setup for the backend
+js/
+  main.js           start-up: connects everything
+  router.js         which page to show (#/home, #/artist/2 ...)
+  data.js           demo content (hubs, concerts, picks, colours)
+  store.js          saving settings in the browser
+  songs.js          song helpers (covers, artists, liked lists)
+  synth.js          generated lofi music
+  player.js         music engine (play, pause, skip, equalizer)
+  ui.js             mini player, dialogs, play-button syncing
+  components.js     HTML used on several pages (page frame, song row...)
+  actions.js        one click/keyboard listener for the whole app
+  imports.js        songs visitors import (My Uploads)
+  uploads.js        IndexedDB storage for those songs
+  song-dialogs.js   the ... menu, downloads, credits
+  library.js        Liked / Playlists / Downloaded / History
+  backend.js        shared chat + board (optional)
+  offline.js        service worker + online/offline banner
+  rerender.js       lets any file ask "redraw the page"
+  views/            ONE FILE PER PAGE: home, discover (chart/artists),
+                    community, concerts, profile, player-page
+```
+To change a page, open its file in `js/views/`. To change what a button does, find its
+`data-a="name"` in the page file and look at that file's `actions` object at the bottom.
 
-## Running it
-- Use the **Live Server** extension in VS Code ("Go Live"), or deploy to Netlify / GitHub Pages.
-- Opening `index.html` by double-click also works, BUT browsers disable the equalizer for MP3s on
-  `file://` pages. Everything else works.
-- Keep MP3s reasonably small (3–5 MB each, 128 kbps is fine) so the site loads fast.
+## Adding music, offline, backend
+Add songs in `tracks.js`; **bump `APP_VERSION` in `config.js` on every deploy**;
+backend = run `supabase.sql`, then put the URL + anon key in `config.js`.
+Visitors can import their own songs under Library → My Uploads (saved in their browser only).
 
-## Still not built (ideas for later)
-Real accounts / shared chat (needs a backend), search, remove-from-playlist button,
-drag-and-drop queue.
+## If you add a new .js file
+Add it to the `CORE` list in `sw.js` so it also works offline.
