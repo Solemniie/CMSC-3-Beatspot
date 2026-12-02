@@ -13,7 +13,7 @@ const isLibraryPage = () => location.hash.startsWith('#/library') || location.ha
 
 const EMPTY_MESSAGES = {
   liked: 'Tap ♡ on any song to save it here.',
-  downloaded: 'Songs you download show up here. (Needs local MP3s – see tracks.js.)',
+  downloaded: 'Songs you download show up here. (For local uploads only.)',
   history: 'Songs you play will appear here.'
 };
 
