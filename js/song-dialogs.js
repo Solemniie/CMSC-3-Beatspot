@@ -10,7 +10,7 @@ import { editUpload, removeUpload } from './imports.js';
 function download(index) {
   const track = tracks[index];
   if (!track.src) {
-    toast('Generated demo songs have no file. Add MP3s in tracks.js to enable downloads.');
+    toast('Generated demo songs have no file.');
     return;
   }
   const link = document.createElement('a');
@@ -45,8 +45,7 @@ function showCredits() {
   const credits = tracks.filter((t) => t.src && t.credit && !t.upload)
     .map((t) => `<p class="credit">${esc(t.credit)}</p>`).join('');
   modal('Music credits', `<div class="credits">${credits || `
-    <p class="mu">Demo beats are generated live by BeatSpot (original, royalty-free).
-    Credits for imported songs appear here – add a “credit” line in tracks.js.</p>`}</div>`);
+    <p class="mu">Demo beats are generated live by BeatSpot (original, royalty-free).`}</div>`);
 }
 
 // data.i is set on song rows; the player page's buttons have none, so they mean "the current song".
