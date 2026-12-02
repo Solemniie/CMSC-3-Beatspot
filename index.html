@@ -7,6 +7,8 @@
     <meta name="description" content="BeatSpot – free lofi beats and live community hubs. Jam your beats, spot your community.">
     <title>BeatSpot - Jam your beats, spot your community</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23a855f7'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white'%3E%E2%99%AB%3C/text%3E%3C/svg%3E">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -16,13 +18,22 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <noscript>most features are in the app js :).</noscript>
+    <noscript>BeatSpot utilizes JavaScript to run.</noscript>
     <div id="v"></div>
     <div id="mini" class="card" role="region" aria-label="Mini player"></div>
     <nav id="bn" aria-label="Main"></nav>
     <div id="toast" role="status" aria-live="polite"></div>
+    <div id="update" class="update" hidden>A new version of BeatSpot is ready. <button>Update now</button></div>
     <dialog id="dlg"></dialog>
+    <script>
+      if (location.protocol === 'file:') {
+        document.body.insertAdjacentHTML('afterbegin',
+          '<p style="padding:24px;max-width:520px">BeatSpot needs a web server. In VS Code, install ' +
+          '<b>Live Server</b>, right-click index.html and choose <b>Open with Live Server</b>.</p>');
+      }
+    </script>
+    <script src="config.js"></script>
     <script src="tracks.js"></script>
-    <script src="app.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
