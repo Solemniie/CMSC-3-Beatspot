@@ -1,16 +1,26 @@
-# BeatSpot v2.2
+# BeatSpot
 
-Guest-only music site: generated lofi + your own MP3s, community chat/board, offline mode.
+(DEMO) Guest-only music site: generated lofi + your own MP3s, community chat/board, offline mode.
 
 ## Tech used
-**No frameworks, no libraries, no build step.** Plain JavaScript split into ES modules.
+Plain JavaScript split into ES modules.
 Browser features used: Web Audio API, `<audio>`, Media Session, localStorage, IndexedDB,
 Service Worker + Cache API, `<dialog>`, `fetch()`.
 Optional outside service: Supabase (hosted database) for shared chat. Fonts: Google Fonts.
 
 ## Running it  (important change in v2.2)
 ES modules do **not** work when you double-click `index.html`. Use **Live Server** in VS Code
-(right-click `index.html` → Open with Live Server) or deploy to GitHub Pages / Netlify.
+(right-click `index.html` → Open with Live Server) or access through deployed GitHub Pages.
+
+## Features:
+BeatSpot offers the following fun features. **Beta** demonstration only. More features WIP.
+```
+Music Player                  Play music as you go through with your day.
+Community Chat & Hub          Join themed hubs featuring 'live' chat.
+Concerts Calendar             Interactive calendar with artist highlights and concert/meetup information.
+Playlists & Library           Make custom playlists and upload songs (saved locally).
+Profile & Customization       Real, tracked usage statistics and few personalization options.
+```
 
 ## Where things are
 ```
@@ -41,13 +51,9 @@ js/
   views/            ONE FILE PER PAGE: home, discover (chart/artists),
                     community, concerts, profile, player-page
 ```
-To change a page, open its file in `js/views/`. To change what a button does, find its
-`data-a="name"` in the page file and look at that file's `actions` object at the bottom.
 
-## Adding music, offline, backend
-Add songs in `tracks.js`; **bump `APP_VERSION` in `config.js` on every deploy**;
-backend = run `supabase.sql`, then put the URL + anon key in `config.js`.
+## Adding music
 Visitors can import their own songs under Library → My Uploads (saved in their browser only).
 
-## If you add a new .js file
+## Tweaking: If you add a new .js file
 Add it to the `CORE` list in `sw.js` so it also works offline.
