@@ -1,0 +1,45 @@
+import { store } from './store.js';
+import { tracks, probeDuration } from './songs.js';
+import * as player from './player.js';
+import { renderMiniPlayer, refreshControls, refreshProgress, playerActions } from './ui.js';
+import { registerActions, onFilesChosen } from './actions.js';
+import { render } from './router.js';
+import { loadUploads, importFiles } from './imports.js';
+import { registerServiceWorker, watchConnection } from './offline.js';
+
+import { actions as songDialogActions } from './song-dialogs.js';
+import { actions as libraryActions } from './library.js';
+import { actions as communityActions } from './views/community.js';
+import { actions as concertActions } from './views/concerts.js';
+import { actions as discoverActions } from './views/discover.js';
+import { actions as profileActions } from './views/profile.js';
+import { actions as playerPageActions } from './views/player-page.js';
+
+// Every data-a="name" button in the HTML calls a function registered here.
+[playerActions, songDialogActions, libraryActions, communityActions,
+ concertActions, discoverActions, profileActions, playerPageActions].forEach(registerActions);
+
+if (!store.get('since')) {
+  store.set('since', new Date().toLocaleString('en', { month: 'long', year: 'numeric' }));
+}
+
+// Keep the screen in sync with the player.
+player.onChange(refreshControls);
+player.onTrackChange(() => {
+  renderMiniPlayer();
+  if (location.hash === '#/player') render();
+});
+setInterval(() => { if (player.state.playing) refreshProgress(); }, 300);
+
+tracks.forEach(probeDuration);
+addEventListener('hashchange', render);
+onFilesChosen(importFiles);
+
+// Start.
+renderMiniPlayer();
+render();
+loadUploads().then(() => {                       // songs imported on earlier visits
+  if (tracks.some((track) => track.upload)) { renderMiniPlayer(); render(); }
+});
+registerServiceWorker();
+watchConnection();
